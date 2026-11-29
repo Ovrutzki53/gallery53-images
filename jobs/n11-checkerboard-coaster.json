@@ -1,0 +1,38 @@
+{
+ "product": "n11-checkerboard-coaster",
+ "images": [
+  "https://raw.githubusercontent.com/Ovrutzki53/gallery53-images/main/out/t21-nordic-ins-coffee-shop-simple-checkerboa/source-0.jpg",
+  "https://raw.githubusercontent.com/Ovrutzki53/gallery53-images/main/out/t21-nordic-ins-coffee-shop-simple-checkerboa/source-1.jpg",
+  "https://raw.githubusercontent.com/Ovrutzki53/gallery53-images/main/out/t21-nordic-ins-coffee-shop-simple-checkerboa/source-2.jpg",
+  "https://raw.githubusercontent.com/Ovrutzki53/gallery53-images/main/out/t21-nordic-ins-coffee-shop-simple-checkerboa/source-3.jpg",
+  "https://raw.githubusercontent.com/Ovrutzki53/gallery53-images/main/out/t21-nordic-ins-coffee-shop-simple-checkerboa/source-4.jpg",
+  "https://raw.githubusercontent.com/Ovrutzki53/gallery53-images/main/out/t21-nordic-ins-coffee-shop-simple-checkerboa/source-5.jpg"
+ ],
+ "scenes": [
+  {
+   "src": 0,
+   "prompt": "Gallery-style still-life photograph for a museum design store, MoMA Design Store catalogue style. Keep this exact round flat acrylic coaster with a wavy checkerboard pattern in cobalt blue and green unchanged: same shape, same colour, material and finish, same proportions and details. Remove everything else from the original photo: props, food, flowers, plants, hands, captions, overlaid text, dimension lines, measurement labels, logos, packaging, boxes, books, furniture, other objects. Remove the small printed slogan lettering on the coaster. Shoot it slightly from above. Setting: on a table surface split into two flat colour planes, warm parchment #EFEBE4 and pale sage #D8E3D1, meeting in one straight line behind the object. Crisp directional light casting one clean, sharp graphic shadow. Strict, architectural, bold flat colour planes, the object is the only thing in the frame: no props, no clutter. No added text, no people. Square 1:1."
+  },
+  {
+   "src": 1,
+   "prompt": "Gallery-style still-life photograph for a museum design store, MoMA Design Store catalogue style. Keep this exact round flat acrylic coaster with a wavy checkerboard pattern in black and white unchanged: same shape, same colour, material and finish, same proportions and details. Remove everything else from the original photo: props, food, flowers, plants, hands, captions, overlaid text, dimension lines, measurement labels, logos, packaging, boxes, books, furniture, other objects. Remove the small printed slogan lettering on the coaster. Shoot it from a low three-quarter angle. Setting: standing on a low, wide off-white #FAFAF8 rectangular block, against a flat peach linen #F2E6D8 wall. Crisp directional light casting one clean, sharp graphic shadow. Strict, architectural, bold flat colour planes, the object is the only thing in the frame: no props, no clutter. No added text, no people. Square 1:1."
+  },
+  {
+   "src": 2,
+   "prompt": "Gallery-style still-life photograph for a museum design store, MoMA Design Store catalogue style. Keep this exact round flat acrylic coaster with a wavy checkerboard pattern in milky blue and butter yellow unchanged: same shape, same colour, material and finish, same proportions and details. Remove everything else from the original photo: props, food, flowers, plants, hands, captions, overlaid text, dimension lines, measurement labels, logos, packaging, boxes, books, furniture, other objects. Remove the small printed slogan lettering on the coaster. Shoot it straight-on at eye level. Setting: standing on a thin near-black #1A1A1A stone slab against a flat pale sage #D8E3D1 wall. Crisp directional light casting one clean, sharp graphic shadow. Strict, architectural, bold flat colour planes, the object is the only thing in the frame: no props, no clutter. No added text, no people. Square 1:1."
+  },
+  {
+   "src": 3,
+   "prompt": "Gallery-style still-life photograph for a museum design store, MoMA Design Store catalogue style. Keep this exact round flat acrylic coaster with a wavy checkerboard pattern in orange and lilac unchanged: same shape, same colour, material and finish, same proportions and details. Remove everything else from the original photo: props, food, flowers, plants, hands, captions, overlaid text, dimension lines, measurement labels, logos, packaging, boxes, books, furniture, other objects. Remove the small printed slogan lettering on the coaster. Shoot it from a three-quarter angle. Setting: against a flat warm parchment #EFEBE4 wall, beside the straight edge of a tall signal-red #E0271E wall panel, standing on an off-white #FAFAF8 surface. Crisp directional light casting one clean, sharp graphic shadow. Strict, architectural, bold flat colour planes, the object is the only thing in the frame: no props, no clutter. No added text, no people. Square 1:1."
+  },
+  {
+   "src": 4,
+   "prompt": "Gallery-style still-life photograph for a museum design store, MoMA Design Store catalogue style. Keep this exact round flat acrylic coaster with a wavy checkerboard pattern in green and white unchanged: same shape, same colour, material and finish, same proportions and details. Remove everything else from the original photo: props, food, flowers, plants, hands, captions, overlaid text, dimension lines, measurement labels, logos, packaging, boxes, books, furniture, other objects. Remove the small printed slogan lettering on the coaster. Shoot it slightly from above. Setting: on an off-white #FAFAF8 shelf against a flat peach linen #F2E6D8 wall, a sharp geometric window-frame shadow falling across the wall behind it. Crisp directional light casting one clean, sharp graphic shadow. Strict, architectural, bold flat colour planes, the object is the only thing in the frame: no props, no clutter. No added text, no people. Square 1:1."
+  },
+  {
+   "src": 5,
+   "prompt": "Gallery-style still-life photograph for a museum design store, MoMA Design Store catalogue style. Keep this exact round flat acrylic coaster with a wavy checkerboard pattern in pink and green unchanged: same shape, same colour, material and finish, same proportions and details. Remove everything else from the original photo: props, food, flowers, plants, hands, captions, overlaid text, dimension lines, measurement labels, logos, packaging, boxes, books, furniture, other objects. Remove the small printed slogan lettering on the coaster. Shoot it from a low three-quarter angle. Setting: on a matte near-black #1A1A1A tabletop against a flat off-white #FAFAF8 wall. Crisp directional light casting one clean, sharp graphic shadow. Strict, architectural, bold flat colour planes, the object is the only thing in the frame: no props, no clutter. No added text, no people. Square 1:1."
+  }
+ ],
+ "tiles": []
+}

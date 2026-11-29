@@ -1,0 +1,38 @@
+{
+ "product": "n12-wabi-sabi-clay-cup",
+ "images": [
+  "https://raw.githubusercontent.com/Ovrutzki53/gallery53-images/main/out/t12-wabi-sabi-style-handmade-clay-cup/source-0.jpg",
+  "https://raw.githubusercontent.com/Ovrutzki53/gallery53-images/main/out/t12-wabi-sabi-style-handmade-clay-cup/source-1.jpg",
+  "https://raw.githubusercontent.com/Ovrutzki53/gallery53-images/main/out/t12-wabi-sabi-style-handmade-clay-cup/source-2.jpg",
+  "https://raw.githubusercontent.com/Ovrutzki53/gallery53-images/main/out/t12-wabi-sabi-style-handmade-clay-cup/source-3.jpg",
+  "https://raw.githubusercontent.com/Ovrutzki53/gallery53-images/main/out/t12-wabi-sabi-style-handmade-clay-cup/source-4.jpg",
+  "https://raw.githubusercontent.com/Ovrutzki53/gallery53-images/main/out/t12-wabi-sabi-style-handmade-clay-cup/source-5.jpg"
+ ],
+ "scenes": [
+  {
+   "src": 0,
+   "prompt": "Gallery-style still-life photograph for a museum design store, MoMA Design Store catalogue style. Keep this exact handmade wabi-sabi clay cup with an irregular rim and loop handle, dusty blue-green glaze over red clay unchanged: same shape, same colour, material and finish, same proportions and details. Remove everything else from the original photo: props, food, flowers, plants, hands, captions, overlaid text, dimension lines, measurement labels, logos, packaging, boxes, books, furniture, other objects. Shoot it straight-on at eye level. Setting: standing on a thin near-black #1A1A1A stone slab against a flat pale sage #D8E3D1 wall. Crisp directional light casting one clean, sharp graphic shadow. Strict, architectural, bold flat colour planes, the object is the only thing in the frame: no props, no clutter. No added text, no people. Square 1:1."
+  },
+  {
+   "src": 1,
+   "prompt": "Gallery-style still-life photograph for a museum design store, MoMA Design Store catalogue style. Keep this exact handmade wabi-sabi clay cup with irregular rim and loop handle sitting on its matching oval saucer, dusty blue-green glaze over red clay unchanged: same shape, same colour, material and finish, same proportions and details. Remove everything else from the original photo: props, food, flowers, plants, hands, captions, overlaid text, dimension lines, measurement labels, logos, packaging, boxes, books, furniture, other objects. Shoot it from a three-quarter angle. Setting: against a flat warm parchment #EFEBE4 wall, beside the straight edge of a tall signal-red #E0271E wall panel, standing on an off-white #FAFAF8 surface. Crisp directional light casting one clean, sharp graphic shadow. Strict, architectural, bold flat colour planes, the object is the only thing in the frame: no props, no clutter. No added text, no people. Square 1:1."
+  },
+  {
+   "src": 2,
+   "prompt": "Gallery-style still-life photograph for a museum design store, MoMA Design Store catalogue style. Keep this exact handmade wabi-sabi clay cup with an irregular rim and loop handle, textured clay-red glaze unchanged: same shape, same colour, material and finish, same proportions and details. Remove everything else from the original photo: props, food, flowers, plants, hands, captions, overlaid text, dimension lines, measurement labels, logos, packaging, boxes, books, furniture, other objects. Shoot it slightly from above. Setting: on an off-white #FAFAF8 shelf against a flat peach linen #F2E6D8 wall, a sharp geometric window-frame shadow falling across the wall behind it. Crisp directional light casting one clean, sharp graphic shadow. Strict, architectural, bold flat colour planes, the object is the only thing in the frame: no props, no clutter. No added text, no people. Square 1:1."
+  },
+  {
+   "src": 3,
+   "prompt": "Gallery-style still-life photograph for a museum design store, MoMA Design Store catalogue style. Keep this exact handmade wabi-sabi clay cup with irregular rim and loop handle sitting on its matching oval saucer, textured clay-red glaze unchanged: same shape, same colour, material and finish, same proportions and details. Remove everything else from the original photo: props, food, flowers, plants, hands, captions, overlaid text, dimension lines, measurement labels, logos, packaging, boxes, books, furniture, other objects. Shoot it from a low three-quarter angle. Setting: on a matte near-black #1A1A1A tabletop against a flat off-white #FAFAF8 wall. Crisp directional light casting one clean, sharp graphic shadow. Strict, architectural, bold flat colour planes, the object is the only thing in the frame: no props, no clutter. No added text, no people. Square 1:1."
+  },
+  {
+   "src": 4,
+   "prompt": "Gallery-style still-life photograph for a museum design store, MoMA Design Store catalogue style. Keep this exact handmade wabi-sabi clay cup with an irregular rim and loop handle, speckled ochre-cream glaze over red clay unchanged: same shape, same colour, material and finish, same proportions and details. Remove everything else from the original photo: props, food, flowers, plants, hands, captions, overlaid text, dimension lines, measurement labels, logos, packaging, boxes, books, furniture, other objects. Shoot it straight-on at eye level. Setting: standing on a tall slim off-white #FAFAF8 plinth against a flat pale sage #D8E3D1 wall. Crisp directional light casting one clean, sharp graphic shadow. Strict, architectural, bold flat colour planes, the object is the only thing in the frame: no props, no clutter. No added text, no people. Square 1:1."
+  },
+  {
+   "src": 5,
+   "prompt": "Gallery-style still-life photograph for a museum design store, MoMA Design Store catalogue style. Keep this exact handmade wabi-sabi clay cup with irregular rim and loop handle sitting on its matching oval saucer, speckled ochre-cream glaze over red clay unchanged: same shape, same colour, material and finish, same proportions and details. Remove everything else from the original photo: props, food, flowers, plants, hands, captions, overlaid text, dimension lines, measurement labels, logos, packaging, boxes, books, furniture, other objects. Shoot it from a three-quarter angle. Setting: standing on a thin near-black #1A1A1A wall ledge against a flat warm parchment #EFEBE4 wall. Crisp directional light casting one clean, sharp graphic shadow. Strict, architectural, bold flat colour planes, the object is the only thing in the frame: no props, no clutter. No added text, no people. Square 1:1."
+  }
+ ],
+ "tiles": []
+}

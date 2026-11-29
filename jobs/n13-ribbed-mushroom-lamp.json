@@ -1,0 +1,28 @@
+{
+ "product": "n13-ribbed-mushroom-lamp",
+ "images": [
+  "https://raw.githubusercontent.com/Ovrutzki53/gallery53-images/main/out/t10-ribbed-mushroom-lamp/source-0.jpg",
+  "https://raw.githubusercontent.com/Ovrutzki53/gallery53-images/main/out/t10-ribbed-mushroom-lamp/source-1.jpg",
+  "https://raw.githubusercontent.com/Ovrutzki53/gallery53-images/main/originals/ribbed-mushroom-lamp/04.jpg",
+  "https://raw.githubusercontent.com/Ovrutzki53/gallery53-images/main/originals/ribbed-mushroom-lamp/00.jpg"
+ ],
+ "scenes": [
+  {
+   "src": 0,
+   "prompt": "Gallery-style still-life photograph for a museum design store, MoMA Design Store catalogue style. Keep this exact clear ribbed glass mushroom-shaped table lamp, switched on and glowing soft blue unchanged: same shape, same colour, material and finish, same proportions and details. Remove everything else from the original photo: props, food, flowers, plants, hands, captions, overlaid text, dimension lines, measurement labels, logos, packaging, boxes, books, furniture, other objects. Show only ONE single lamp, standing upright. Shoot it slightly from above. Setting: on an off-white #FAFAF8 shelf against a flat peach linen #F2E6D8 wall, a sharp geometric window-frame shadow falling across the wall behind it. Crisp directional light casting one clean, sharp graphic shadow. Strict, architectural, bold flat colour planes, the object is the only thing in the frame: no props, no clutter. No added text, no people. Square 1:1."
+  },
+  {
+   "src": 1,
+   "prompt": "Gallery-style still-life photograph for a museum design store, MoMA Design Store catalogue style. Keep this exact clear ribbed glass mushroom-shaped table lamp, switched on and glowing warm white unchanged: same shape, same colour, material and finish, same proportions and details. Remove everything else from the original photo: props, food, flowers, plants, hands, captions, overlaid text, dimension lines, measurement labels, logos, packaging, boxes, books, furniture, other objects. Show only ONE single lamp, standing upright. Shoot it from a low three-quarter angle. Setting: on a matte near-black #1A1A1A tabletop against a flat off-white #FAFAF8 wall. Crisp directional light casting one clean, sharp graphic shadow. Strict, architectural, bold flat colour planes, the object is the only thing in the frame: no props, no clutter. No added text, no people. Square 1:1."
+  },
+  {
+   "src": 2,
+   "prompt": "Gallery-style still-life photograph for a museum design store, MoMA Design Store catalogue style. Keep this exact clear ribbed glass mushroom-shaped table lamp, switched off unchanged: same shape, same colour, material and finish, same proportions and details. Remove everything else from the original photo: props, food, flowers, plants, hands, captions, overlaid text, dimension lines, measurement labels, logos, packaging, boxes, books, furniture, other objects. Show only ONE single lamp, standing upright. Shoot it straight-on at eye level. Setting: standing on a tall slim off-white #FAFAF8 plinth against a flat pale sage #D8E3D1 wall. Crisp directional light casting one clean, sharp graphic shadow. Strict, architectural, bold flat colour planes, the object is the only thing in the frame: no props, no clutter. No added text, no people. Square 1:1."
+  },
+  {
+   "src": 3,
+   "prompt": "Gallery-style still-life photograph for a museum design store, MoMA Design Store catalogue style. Keep this exact clear ribbed glass mushroom-shaped table lamp, switched on and glowing warm white unchanged: same shape, same colour, material and finish, same proportions and details. Remove everything else from the original photo: props, food, flowers, plants, hands, captions, overlaid text, dimension lines, measurement labels, logos, packaging, boxes, books, furniture, other objects. Show only ONE single lamp, standing upright. Shoot it from a three-quarter angle. Setting: standing on a thin near-black #1A1A1A wall ledge against a flat warm parchment #EFEBE4 wall. Crisp directional light casting one clean, sharp graphic shadow. Strict, architectural, bold flat colour planes, the object is the only thing in the frame: no props, no clutter. No added text, no people. Square 1:1."
+  }
+ ],
+ "tiles": []
+}
