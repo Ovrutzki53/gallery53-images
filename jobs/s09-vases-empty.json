@@ -1,0 +1,17 @@
+{
+ "product": "s09-vases-empty",
+ "images": [
+  "https://raw.githubusercontent.com/Ovrutzki53/gallery53-images/main/out/s08-vases-full/scene-0.jpg"
+ ],
+ "tiles": [],
+ "image_config": {
+  "imageSize": "2K",
+  "aspectRatio": "9:16"
+ },
+ "scenes": [
+  {
+   "src": 0,
+   "prompt": "Edit this exact photograph. Remove the four flowers completely, including their stems and leaves above the vases and the stems visible inside the inner tubes. The vases are now empty: the clean round inner tubes and round openings on top are visible, with clear coloured acrylic and nothing inside. Rebuild the plain soft sky blue plaster wall behind where the flowers were. Keep absolutely everything else pixel-for-pixel identical: the four acrylic vases with the same positions, sizes, shapes and two-tone colours, the framing, wall colour and texture, cream tabletop, light, shadows and coloured light on the table. Tack-sharp. No text, no other objects. Vertical 9:16."
+  }
+ ]
+}
