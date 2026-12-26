@@ -1,0 +1,17 @@
+{
+ "product": "s08-vases-full",
+ "images": [
+  "https://raw.githubusercontent.com/Ovrutzki53/gallery53-images/main/video/vases-src.jpg"
+ ],
+ "tiles": [],
+ "image_config": {
+  "imageSize": "2K",
+  "aspectRatio": "9:16"
+ },
+ "scenes": [
+  {
+   "src": 0,
+   "prompt": "Vertical 9:16 editorial still-life photograph for a design store. Keep these exact four glossy clear acrylic square column vases completely unchanged: same shapes, same proportions, same size, same positions and spacing in the frame, same two-tone colours from left to right (pink over yellow, pink over lime green, blue over golden yellow, magenta over hot pink), each with its thick transparent walls and round inner tube. Keep the same four flowers in the same vases with the same poses: yellow tulip, pale pink ranunculus, orange poppy, violet anemone, with stems visible inside the tubes. Only change the surroundings: a flat soft sky blue #A9C7DE plaster wall, and a smooth warm cream #F4EEE3 tabletop running across the whole width with its plain front edge near the bottom of the frame. Generous empty wall above. Bright, crisp daylight from the upper left; coloured translucent light from the acrylic falls on the cream table to the right of each vase. Fine plaster texture, photographic, tactile, tack-sharp. Nothing else in the frame: no props, no text, no people."
+  }
+ ]
+}
