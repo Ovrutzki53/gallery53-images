@@ -1,0 +1,17 @@
+{
+ "product": "s07-lamp-on",
+ "images": [
+  "https://raw.githubusercontent.com/Ovrutzki53/gallery53-images/main/out/s06-lamp-off/scene-0.jpg"
+ ],
+ "tiles": [],
+ "image_config": {
+  "imageSize": "2K",
+  "aspectRatio": "9:16"
+ },
+ "scenes": [
+  {
+   "src": 0,
+   "prompt": "Edit this exact photograph. Keep framing, camera, the lamp, its chrome legs, cable, wall and table pixel-for-pixel identical in position, size and shape. The only change: the lamp is now switched ON in a darkened evening room, with a warm white bulb inside. The milky dome glows brightly and evenly from within, soft warm cream-white, brightest near its centre but not blown out, and the orange glass sphere is lit from inside and glows a rich, saturated, luminous translucent orange. It casts a soft warm pool of light on the navy wall behind and above it, and a warm orange glow with a gentle reflection on the pink tabletop under and in front of it. The rest of the room falls darker and moodier than before, deep navy at the edges. Realistic light falloff, no lens flare, no visible bulb, tack-sharp, photographic. No text, no other objects. Vertical 9:16."
+  }
+ ]
+}
