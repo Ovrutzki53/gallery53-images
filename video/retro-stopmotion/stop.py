@@ -34,7 +34,7 @@ def ink(k,a,b,p):
     (cx,cy),sl,le,f,poly,H=D[k]
     L=Image.new('L',(1600,1600),0);d=ImageDraw.Draw(L)
     for t,o in((a,-p),(b,1-p)):
-        if t is not None: d.text((800,800+o*H*4*1.15),t,font=f,fill=238,anchor='ms')
+        if t is not None: d.text((800,800+o*H*4*1.5),t,font=f,fill=238,anchor='ms')
     M=np.float32([[.25,.25*le,0],[.25*sl,.25,0]]);M[0,2]=cx-(M[0,0]+M[0,1])*800;M[1,2]=cy-(M[1,0]+M[1,1])*800
     A=cv2.warpAffine(cv2.GaussianBlur(np.array(L),(0,0),1.8),M,(1080,1920),flags=cv2.INTER_AREA)
     m=np.zeros((1920,1080),np.uint8);cv2.fillPoly(m,[np.int32([N(*q) for q in poly])],255);m=cv2.GaussianBlur(m,(5,5),0)
@@ -46,23 +46,31 @@ def lab():
     d.text((100,392),'GALLERY 53',font=F('Marc.ttf',36),fill=c,anchor='la')
     return np.array(im)
 O=lab();oa=O[:,:,3:].astype(np.float32)/255;oc=O[:,:,2::-1].astype(np.float32)
-# (until, hand, wd, dt, mo) each = (from,to,p)
-S,M_,d31,d1,J,Fe=[(x,x,0) for x in('Sunday','Monday','31','1','January','February')]
-T=[(.45,'-',S,d31,J),(.95,'a',S,d31,J),(1.12,'a',('Sunday','Monday',.5),d31,J),(1.75,'a',M_,d31,J),(1.95,'-',M_,d31,J),
-(2.45,'b',M_,d31,J),(2.62,'b',M_,('31','1',.5),J),(3.25,'b',M_,d1,J),(3.45,'-',M_,d1,J),
-(4.05,'c',M_,d1,J),(4.25,'c',M_,d1,('January','February',.33)),(4.45,'c',M_,d1,('January','February',.68)),(5.2,'c',M_,d1,Fe),(7.0,'-',M_,d1,Fe)]
-def frame(s):
-    _,h,w,d,m=s;f=B[h].astype(np.float32)
-    for k,(a,b,p) in(('wd',w),('dt',d),('mo',m)):
-        i=ink(k,a,b if p else None,p);f=f*(1-i)+np.float32([26,24,26])*i
-    return (f*(1-oa)+oc*oa).astype(np.uint8)
-FR=[frame(s) for s in T]
-cv2.imwrite('/home/claude/x.jpg',cv2.resize(np.hstack([FR[i] for i in(0,2,3,6,11,13)]),None,fx=.4,fy=.4,interpolation=cv2.INTER_AREA))
-cv2.imwrite('/home/claude/y.png',FR[-1][330:1680])
-cv2.imwrite('/home/claude/v.png',FR[-1][740:1300,380:760])
-if len(sys.argv)<2:
-  for name,cr in(('story',(0,1920)),('feed',(330,1680))):
-    p=subprocess.Popen(f'ffmpeg -y -loglevel error -f rawvideo -pix_fmt bgr24 -s 1080x{cr[1]-cr[0]} -r 30 -i - -c:v libx264 -crf 15 -preset veryfast -pix_fmt yuv420p -movflags +faststart /home/claude/gallery53-retro-stopmotion-{name}.mp4'.split(),stdin=subprocess.PIPE)
-    for i in range(210):
-        k=next(j for j,s in enumerate(T) if i/30<s[0]);p.stdin.write(FR[k][cr[0]:cr[1]].tobytes())
-    p.stdin.close();p.wait()
+
+B={k:(v.astype(np.float32)*(1-oa)+oc*oa) for k,v in B.items()}
+FPS=30;DUR=8.0
+HANDS=[(.45,'-'),(1.95,'a'),(2.1,'-'),(3.65,'b'),(3.8,'-'),(5.75,'c'),(DUR,'-')]
+ROLL={'wd':('Sunday','Monday',.7,.85),'dt':('31','1',2.35,.95),'mo':('January','February',4.05,1.35)}
+ease=lambda x:0. if x<=0 else 1. if x>=1 else x*x*x*(x*(6*x-15)+10)
+cache={}
+def inkc(k,t):
+    a,b,t0,d=ROLL[k];p=ease((t-t0)/d)
+    if p in(0.,1.):
+        if (k,p) not in cache: cache[k,p]=ink(k,a if p==0 else b,None,0)
+        return cache[k,p]
+    # shutter: average 3 sub-frames for a natural film-like roll
+    return sum(ink(k,a,b,ease((t+o/FPS/2-t0)/d)) for o in(-.5,0,.5))/3
+def frame(t):
+    h=next(n for u,n in HANDS if t<u);f=B[h].copy()
+    for k in ROLL:
+        i=inkc(k,t);y=slice(740,1300);x=slice(380,780);f[y,x]=f[y,x]*(1-i[y,x])+np.float32([26,24,26])*i[y,x]
+    return np.clip(f,0,255).astype(np.uint8)
+if 't' in sys.argv:
+    cv2.imwrite('/home/claude/x.jpg',cv2.resize(np.hstack([frame(t)[560:1560] for t in(0,1.12,2.8,4.6,4.9,7)]),None,fx=.4,fy=.4,interpolation=cv2.INTER_AREA))
+else:
+    P=[(c,subprocess.Popen(f'ffmpeg -y -loglevel error -f rawvideo -pix_fmt bgr24 -s 1080x{c[1]-c[0]} -r {FPS} -i - -c:v libx264 -crf 15 -preset veryfast -pix_fmt yuv420p -movflags +faststart /home/claude/gallery53-retro-stopmotion-{n}.mp4'.split(),stdin=subprocess.PIPE)) for n,c in(('story',(0,1920)),('feed',(330,1680)))]
+    last=None
+    for i in range(int(DUR*FPS)):
+        f=frame(i/FPS)
+        for c,p in P: p.stdin.write(f[c[0]:c[1]].tobytes())
+    for c,p in P: p.stdin.close();p.wait()
