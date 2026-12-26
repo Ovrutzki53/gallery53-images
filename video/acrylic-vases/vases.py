@@ -68,8 +68,8 @@ O=np.array(im);oa=O[:,:,3:]/255.;oc=O[:,:,2::-1].astype(np.float32)
 E0=E0.copy();E0[8:1928]=E0[8:1928]*(1-oa)+oc*oa
 put=lambda b,P,a:b*(1-a[:,:,None])+P
 sh=lambda v,y,k:cv2.warpAffine(v,np.float32([[1,0,y*SL[k][0]],[0,1,y]]),S1,flags=cv2.INTER_LINEAR,borderMode=cv2.BORDER_REPLICATE)
-IN={1:(.8,1.75,2.05),2:(2.35,3.3,3.6),3:(3.9,4.85,5.15)};DUR=8.;FPS=30;RISE=125
-ease=lambda x:0. if x<=0 else 1. if x>=1 else x*x*x*(x*(6*x-15)+10)
+IN={1:(.4,.95,1.15),2:(1.35,1.9,2.1),3:(2.3,2.85,3.05)};DUR=5.5;FPS=30;RISE=125
+ease=lambda x:0. if x<=0 else 1. if x>=1 else (lambda u:1-(1-u)**3)(x**1.35)
 yr=np.clip(np.arange(1935)-rim+.5,0,1).astype(np.float32)[:,None]   # 1 below rim
 stat={}
 def frame(t):
@@ -81,7 +81,7 @@ def frame(t):
         stat[key]=b
     b=stat[key]
     for k in act:
-        y=-RISE*(1-ease((t-IN[k][0]-.12)/(IN[k][1]-IN[k][0]-.12)))
+        y=-RISE*(1-ease((t-IN[k][0]-.03)/(IN[k][1]-IN[k][0]-.03)))
         P,a=TT[k];P,a=sh(P,y,k),sh(a,y,k)*yr;b=put(b,P*yr[:,:,None],a)
         P,a=LL[k];P,a=sh(P,y,k)*(1-yr)[:,:,None],sh(a,y,k)*(1-yr);b=put(b,P,a)
     q=b[8:1928];return np.clip(q,0,255).astype(np.uint8)
@@ -91,10 +91,10 @@ sr=48000;n=int(DUR*sr);W=np.zeros(n);tt=np.arange(n)/sr
 def note(t,g,fq):
     m=int(1.6*sr);x=np.arange(m)/sr;y=(np.sin(2*np.pi*fq*x)*np.exp(-x*4.2)+.28*np.sin(2*np.pi*fq*2.76*x)*np.exp(-x*11)+.1*np.sin(2*np.pi*fq*5.4*x)*np.exp(-x*26))*np.minimum(1,x/.003);i=int(t*sr);m=min(m,n-i);W[i:i+m]+=g*y[:m]
 for k,fq in((1,440.),(2,554.37),(3,659.26)): note(IN[k][1]-.1,1,fq)
-for j,fq in enumerate((220.,440.,554.37,659.26,880.)): note(5.25+.05*j,.42,fq)
+for j,fq in enumerate((220.,440.,554.37,659.26,880.)): note(3.2+.05*j,.42,fq)
 W*=np.minimum(1,(DUR-tt)/.7);W*=.36/np.abs(W).max();w=wave.open('/home/claude/vases.wav','wb');w.setnchannels(1);w.setsampwidth(2);w.setframerate(sr);w.writeframes((W*32767).astype('<i2').tobytes());w.close()
 D='/home/claude/gallery53-images/meta-creatives/2027-01-launch/03-acrylic-vases/';os.makedirs(D,exist_ok=True)
-P=[subprocess.Popen(f'ffmpeg -y -loglevel error -f rawvideo -pix_fmt bgr24 -s 1080x{b-a} -r {FPS} -i - -i /home/claude/vases.wav -c:v libx264 -crf 15 -preset veryfast -pix_fmt yuv420p -c:a aac -b:a 160k -ac 2 -movflags +faststart {D}g53-acrylic-vases-set-{q}.mp4'.split(),stdin=subprocess.PIPE) for q,a,b in(('story-9x16',0,1920),('feed-4x5',258,1608))]
+P=[subprocess.Popen(f'ffmpeg -y -loglevel error -f rawvideo -pix_fmt bgr24 -s 1080x{b-a} -r {FPS} -i - -c:v libx264 -crf 15 -preset veryfast -pix_fmt yuv420p -an -movflags +faststart {D}g53-acrylic-vases-set-{q}.mp4'.split(),stdin=subprocess.PIPE) for q,a,b in(('story-9x16',0,1920),('feed-4x5',258,1608))]
 for i in range(int(DUR*FPS)):
     x=frame(i/FPS)
     for p,(a,b) in zip(P,((0,1920),(258,1608))):p.stdin.write(x[a:b].tobytes())
