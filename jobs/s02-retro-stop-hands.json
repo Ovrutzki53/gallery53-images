@@ -1,0 +1,21 @@
+{
+ "product": "s02-retro-stop-hands",
+ "images": [
+  "https://raw.githubusercontent.com/Ovrutzki53/gallery53-images/main/video/retro-stop-tight.jpg"
+ ],
+ "tiles": [],
+ "scenes": [
+  {
+   "src": 0,
+   "prompt": "Edit this exact photograph. Keep the framing, camera, wall, table, light and shadow, and the red retro desk calendar pixel-for-pixel identical: same position, same size, same shape, same windows and printed text (Tuesday, 13, October), same cream ribbed knobs. The only change: add one real adult hand with natural skin, short clean nails, no jewellery, with a plain dark navy sleeve cuff, coming in from the left edge of the frame, thumb and index finger gently pinching and turning the upper cream knob on the left side of the calendar, at the height of the Tuesday window. The hand is life-size relative to a small 15 cm tall desk calendar, so it is large, and it does not cover any of the three windows. Natural soft shadow from the hand. Render fine photographic detail, crisp and tactile. No added text, no other objects. Vertical 9:16."
+  },
+  {
+   "src": 0,
+   "prompt": "Edit this exact photograph. Keep the framing, camera, wall, table, light and shadow, and the red retro desk calendar pixel-for-pixel identical: same position, same size, same shape, same windows and printed text (Tuesday, 13, October), same cream ribbed knobs. The only change: add one real adult hand with natural skin, short clean nails, no jewellery, with a plain dark navy sleeve cuff, coming in from the left edge of the frame, thumb and index finger gently pinching and turning the lower cream knob on the left side of the calendar, just below the height of the 13 window. The hand is life-size relative to a small 15 cm tall desk calendar, so it is large, and it does not cover any of the three windows. Natural soft shadow from the hand. Render fine photographic detail, crisp and tactile. No added text, no other objects. Vertical 9:16."
+  },
+  {
+   "src": 0,
+   "prompt": "Edit this exact photograph. Keep the framing, camera, wall, table, light and shadow, and the red retro desk calendar pixel-for-pixel identical: same position, same size, same shape, same windows and printed text (Tuesday, 13, October), same cream ribbed knobs. The only change: add one real adult hand with natural skin, short clean nails, no jewellery, with a plain dark navy sleeve cuff, coming in from the right edge of the frame, thumb and index finger gently pinching and turning the lower cream knob on the right side of the calendar, at the height of the October window. The hand is life-size relative to a small 15 cm tall desk calendar, so it is large, and it does not cover any of the three windows. Natural soft shadow from the hand. Render fine photographic detail, crisp and tactile. No added text, no other objects. Vertical 9:16."
+  }
+ ]
+}
