@@ -1,0 +1,21 @@
+{
+ "product": "s03-retro-stop-hands-f",
+ "images": [
+  "https://raw.githubusercontent.com/Ovrutzki53/gallery53-images/main/video/retro-stop-tight.jpg"
+ ],
+ "tiles": [],
+ "scenes": [
+  {
+   "src": 0,
+   "prompt": "Edit this exact photograph. Keep the framing, camera, wall, table, light and shadow, and the red retro desk calendar pixel-for-pixel identical: same position, same size, same shape, same windows and printed text (Tuesday, 13, October), same cream ribbed knobs. The only change: add one real adult woman's hand, slender and graceful, with long slim fingers, a slim wrist, smooth natural skin, neat short oval nails with a sheer natural polish, no jewellery, with a soft cream knit sleeve cuff, coming in from the left edge of the frame, thumb and index finger delicately and lightly holding, in a relaxed elegant gesture, as if turning, the upper cream knob on the left side of the calendar, at the height of the Tuesday window. The hand is life-size relative to a small 15 cm tall desk calendar, so keep it believable in size but fine-boned and light, and it does not cover any of the three windows. Natural soft shadow from the hand. Render fine photographic detail, crisp and tactile. No added text, no other objects. Vertical 9:16."
+  },
+  {
+   "src": 0,
+   "prompt": "Edit this exact photograph. Keep the framing, camera, wall, table, light and shadow, and the red retro desk calendar pixel-for-pixel identical: same position, same size, same shape, same windows and printed text (Tuesday, 13, October), same cream ribbed knobs. The only change: add one real adult woman's hand, slender and graceful, with long slim fingers, a slim wrist, smooth natural skin, neat short oval nails with a sheer natural polish, no jewellery, with a soft cream knit sleeve cuff, coming in from the left edge of the frame, thumb and index finger delicately and lightly holding, in a relaxed elegant gesture, as if turning, the lower cream knob on the left side of the calendar, just below the height of the 13 window. The hand is life-size relative to a small 15 cm tall desk calendar, so keep it believable in size but fine-boned and light, and it does not cover any of the three windows. Natural soft shadow from the hand. Render fine photographic detail, crisp and tactile. No added text, no other objects. Vertical 9:16."
+  },
+  {
+   "src": 0,
+   "prompt": "Edit this exact photograph. Keep the framing, camera, wall, table, light and shadow, and the red retro desk calendar pixel-for-pixel identical: same position, same size, same shape, same windows and printed text (Tuesday, 13, October), same cream ribbed knobs. The only change: add one real adult woman's hand, slender and graceful, with long slim fingers, a slim wrist, smooth natural skin, neat short oval nails with a sheer natural polish, no jewellery, with a soft cream knit sleeve cuff, coming in from the right edge of the frame, thumb and index finger delicately and lightly holding, in a relaxed elegant gesture, as if turning, the lower cream knob on the right side of the calendar, at the height of the October window. The hand is life-size relative to a small 15 cm tall desk calendar, so keep it believable in size but fine-boned and light, and it does not cover any of the three windows. Natural soft shadow from the hand. Render fine photographic detail, crisp and tactile. No added text, no other objects. Vertical 9:16."
+  }
+ ]
+}
