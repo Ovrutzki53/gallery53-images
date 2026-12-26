@@ -10,7 +10,8 @@ Job file format (jobs/<name>.json):
   "images": ["https://...jpg", ...],          # source photos (CJ)
   "tiles": [{"src": 0, "bg": "#EFEBE4"}],     # cutout tiles to make
   "scenes": [{"src": 0, "prompt": "..."}],    # AI scenes to make (needs GEMINI_API_KEY)
-  "size": 2000, "padding": 0.18
+  "size": 2000, "padding": 0.18,
+  "image_config": {"imageSize": "2K", "aspectRatio": "9:16"}   # optional, scenes only
 }
 """
 import base64, io, json, os, pathlib, sys, time
@@ -78,7 +79,7 @@ def tile(obj, bg, size, padding):
     return canvas
 
 
-def scene(img, prompt):
+def scene(img, prompt, image_config=None):
     key = os.environ.get("GEMINI_API_KEY")
     if not key:
         raise RuntimeError("GEMINI_API_KEY secret is not set")
@@ -88,6 +89,8 @@ def scene(img, prompt):
         {"inline_data": {"mime_type": "image/jpeg", "data": base64.b64encode(buf.getvalue()).decode()}},
         {"text": prompt},
     ]}]}
+    if image_config:  # optional per job, e.g. {"imageSize": "2K", "aspectRatio": "9:16"}
+        body["generationConfig"] = {"imageConfig": image_config}
     if usage_count() >= MONTHLY_CAP:
         raise RuntimeError(f"Monthly cap of {MONTHLY_CAP} generated images reached - not calling Gemini")
     for model in GEMINI_MODELS:
@@ -141,7 +144,7 @@ def run(job_path):
     for n, s in enumerate(job.get("scenes", [])):
         try:
             name = f"scene-{n}.jpg"
-            scene(src(s.get("src", 0)), s["prompt"]).save(out / name, quality=90, optimize=True)
+            scene(src(s.get("src", 0)), s["prompt"], job.get("image_config")).save(out / name, quality=90, optimize=True)
             log["files"].append(name)
         except Exception as e:
             msg = str(e)

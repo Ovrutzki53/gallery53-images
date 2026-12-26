@@ -1,0 +1,27 @@
+{
+ "product": "s04-retro-stop-2k",
+ "images": [
+  "https://raw.githubusercontent.com/Ovrutzki53/gallery53-images/main/out/s03-retro-stop-hands-f/scene-0.jpg",
+  "https://raw.githubusercontent.com/Ovrutzki53/gallery53-images/main/out/s03-retro-stop-hands-f/scene-1.jpg",
+  "https://raw.githubusercontent.com/Ovrutzki53/gallery53-images/main/out/s03-retro-stop-hands-f/scene-2.jpg"
+ ],
+ "tiles": [],
+ "image_config": {
+  "imageSize": "2K",
+  "aspectRatio": "9:16"
+ },
+ "scenes": [
+  {
+   "src": 0,
+   "prompt": "Re-render this exact photograph at higher resolution with crisp, sharp, fine photographic detail. Keep everything identical: framing, composition, camera, colours, light and shadows, the red retro desk calendar with its exact shape, position, windows, printed text (Tuesday, 13, October) and cream ribbed knobs, and the woman's hand with exactly the same pose, position, slender fingers, natural nails and cream knit cuff. Only improve sharpness and real detail: skin texture, knit fibres, clean calendar edges, fine plaster wall texture. Tack-sharp focus on the calendar and hand, no blur, no noise, no compression artefacts, no halos. Add nothing, remove nothing, move nothing. Vertical 9:16."
+  },
+  {
+   "src": 1,
+   "prompt": "Re-render this exact photograph at higher resolution with crisp, sharp, fine photographic detail. Keep everything identical: framing, composition, camera, colours, light and shadows, the red retro desk calendar with its exact shape, position, windows, printed text (Tuesday, 13, October) and cream ribbed knobs, and the woman's hand with exactly the same pose, position, slender fingers, natural nails and cream knit cuff. Only improve sharpness and real detail: skin texture, knit fibres, clean calendar edges, fine plaster wall texture. Tack-sharp focus on the calendar and hand, no blur, no noise, no compression artefacts, no halos. Add nothing, remove nothing, move nothing. Vertical 9:16."
+  },
+  {
+   "src": 2,
+   "prompt": "Re-render this exact photograph at higher resolution with crisp, sharp, fine photographic detail. Keep everything identical: framing, composition, camera, colours, light and shadows, the red retro desk calendar with its exact shape, position, windows, printed text (Tuesday, 13, October) and cream ribbed knobs, and the woman's hand with exactly the same pose, position, slender fingers, natural nails and cream knit cuff. Only improve sharpness and real detail: skin texture, knit fibres, clean calendar edges, fine plaster wall texture. Tack-sharp focus on the calendar and hand, no blur, no noise, no compression artefacts, no halos. Add nothing, remove nothing, move nothing. Vertical 9:16."
+  }
+ ]
+}
