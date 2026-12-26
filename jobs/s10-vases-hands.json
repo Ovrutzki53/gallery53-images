@@ -1,0 +1,27 @@
+{
+ "product": "s10-vases-hands",
+ "images": [
+  "https://raw.githubusercontent.com/Ovrutzki53/gallery53-images/main/video/vases-step1.jpg",
+  "https://raw.githubusercontent.com/Ovrutzki53/gallery53-images/main/video/vases-step2.jpg",
+  "https://raw.githubusercontent.com/Ovrutzki53/gallery53-images/main/video/vases-step3.jpg"
+ ],
+ "tiles": [],
+ "image_config": {
+  "imageSize": "2K",
+  "aspectRatio": "9:16"
+ },
+ "scenes": [
+  {
+   "src": 0,
+   "prompt": "Edit this exact photograph. Keep the framing, camera, wall, table, light, the four acrylic vases and every flower pixel-for-pixel identical: same positions, sizes, shapes and colours. The only change: add one real adult woman's hand, slender and graceful, with long slim fingers, a slim wrist, smooth natural skin, neat short oval nails with a sheer natural polish, no jewellery, with a soft cream ribbed knit sleeve cuff. The arm comes in horizontally from the RIGHT edge of the frame, well above the other vases, against the plain blue wall, and thumb and index finger delicately pinch the green stem of the yellow tulip in the first (far left) vase, about halfway between the flower head and the vase opening, as if just lowering it into the vase. The hand does not touch or cover any vase, any other flower, or the flower head itself. Life-size relative to 16 cm tall vases. Soft natural shadow on the wall. Crisp, tactile, photographic, tack-sharp. No text, no other objects. Vertical 9:16."
+  },
+  {
+   "src": 1,
+   "prompt": "Edit this exact photograph. Keep the framing, camera, wall, table, light, the four acrylic vases and every flower pixel-for-pixel identical: same positions, sizes, shapes and colours. The only change: add one real adult woman's hand, slender and graceful, with long slim fingers, a slim wrist, smooth natural skin, neat short oval nails with a sheer natural polish, no jewellery, with a soft cream ribbed knit sleeve cuff. The arm comes in horizontally from the RIGHT edge of the frame, well above the other vases, against the plain blue wall, and thumb and index finger delicately pinch the green stem of the pale pink ranunculus in the second vase, about halfway between the flower head and the vase opening, as if just lowering it into the vase. The hand does not touch or cover any vase, any other flower, or the flower head itself. Life-size relative to 16 cm tall vases. Soft natural shadow on the wall. Crisp, tactile, photographic, tack-sharp. No text, no other objects. Vertical 9:16."
+  },
+  {
+   "src": 2,
+   "prompt": "Edit this exact photograph. Keep the framing, camera, wall, table, light, the four acrylic vases and every flower pixel-for-pixel identical: same positions, sizes, shapes and colours. The only change: add one real adult woman's hand, slender and graceful, with long slim fingers, a slim wrist, smooth natural skin, neat short oval nails with a sheer natural polish, no jewellery, with a soft cream ribbed knit sleeve cuff. The arm comes in horizontally from the RIGHT edge of the frame, well above the other vases, against the plain blue wall, and thumb and index finger delicately pinch the green stem of the orange poppy in the third vase, about halfway between the flower head and the vase opening, as if just lowering it into the vase. The hand does not touch or cover any vase, any other flower, or the flower head itself. Life-size relative to 16 cm tall vases. Soft natural shadow on the wall. Crisp, tactile, photographic, tack-sharp. No text, no other objects. Vertical 9:16."
+  }
+ ]
+}
