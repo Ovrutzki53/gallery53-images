@@ -18,3 +18,7 @@
 
 ## מטא
 - הועלה לטיוטה 28/12/2026 (לא פורסם). creative_id: 1065168343296474
+
+## גרסה סטטית (רזרבה, לא הועלתה למטא)
+- g53-acrylic-vases-set-static-feed-4x5.jpg
+- g53-acrylic-vases-set-static-story-9x16.jpg
