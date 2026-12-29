@@ -1,0 +1,17 @@
+{
+ "product": "s11-clock-base",
+ "images": [
+  "https://cdn.shopify.com/s/files/1/0980/9287/6079/files/gallery53_gray_triangle_clock_story.jpg?v=1786390197"
+ ],
+ "tiles": [],
+ "image_config": {
+  "imageSize": "2K",
+  "aspectRatio": "9:16"
+ },
+ "scenes": [
+  {
+   "src": 0,
+   "prompt": "Vertical 9:16 editorial still-life photograph for a museum design store. Keep this exact triangular concrete table clock: same equilateral triangle with softly rounded corners, same raised rim and bevelled sunken face, same three small round dimples in the same places, same small round brass hub, same mid grey raw concrete, with fine natural concrete texture and tiny pores. Two changes to the clock: turn it so it faces the camera exactly straight on, perfectly frontal and symmetrical, and remove both clock hands completely so only the small round brass hub remains on the clean concrete face. Replace the surroundings: a flat warm mustard yellow #E3B04B plaster wall and a smooth pale lilac #CDBFD8 tabletop running horizontally across the full width, camera at the height of the clock, only a slim band of table top visible, with the plain front edge of the table filling the bottom of the frame. The clock stands directly on the table, centred horizontally, its base at about 68 percent of the frame height, its width about 62 percent of the frame width. Large empty wall above. Lighting is very soft, even, overcast and shadowless: no sun, no cast shadows on the wall, no window patterns, only a faint contact shadow directly under the clock. Fine plaster texture, tactile, photographic, tack-sharp. Nothing else in the frame: no props, no plants, no text, no numerals, no people."
+  }
+ ]
+}
