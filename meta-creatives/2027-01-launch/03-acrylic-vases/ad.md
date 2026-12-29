@@ -22,3 +22,8 @@
 ## גרסה סטטית (רזרבה, לא הועלתה למטא)
 - g53-acrylic-vases-set-static-feed-4x5.jpg
 - g53-acrylic-vases-set-static-story-9x16.jpg
+
+## מודעה 05: אותו מוצר, תמונה סטטית נקייה (אושר על ידי אופיר 29/12/2026)
+- g53-acrylic-vases-set-clean-feed-4x5.jpg (התמונה מהפוסט), g53-acrylic-vases-set-clean-story-9x16.jpg
+- אותו טקסט כמו הסרטון. UTM: utm_content=05_acrylic_vases_static
+- בטיוטה, לא פורסם: ad 120254597073790781, creative 1830462628244727
