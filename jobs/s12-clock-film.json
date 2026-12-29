@@ -1,0 +1,17 @@
+{
+ "product": "s12-clock-film",
+ "images": [
+  "https://cdn.shopify.com/s/files/1/0980/9287/6079/files/gallery53_gray_triangle_clock_story.jpg?v=1786390197"
+ ],
+ "tiles": [],
+ "image_config": {
+  "imageSize": "2K",
+  "aspectRatio": "9:16"
+ },
+ "scenes": [
+  {
+   "src": 0,
+   "prompt": "Vertical 9:16. A real, unretouched tabletop product photograph taken by a still-life photographer in a small daylight studio, shot on medium-format colour negative film with an 80mm lens. Keep this exact triangular concrete table clock: same equilateral triangle with softly rounded corners, raised rim, bevelled sunken face, three small round dimples in the same places, small brass hub and the same two plain brass hands with the same lengths and shapes, showing ten past ten. It is cast from matte mid grey concrete with natural irregularities: tiny air bubbles, slight tonal clouding, a few faint casting marks and softly worn edges. Seen from slightly to the left, almost frontal, so a narrow strip of its left side is visible. It stands on a sheet of matte olive sage paper #8C9678 that curves up behind it as a seamless studio backdrop, same colour for floor and background, no horizon line, with a very subtle paper texture and gentle natural falloff. Real north-facing window light from the left: soft, directional and slightly cool, giving one soft-edged natural shadow falling on the paper to the right, close to the clock. Restrained contrast, natural muted colours, fine film grain, honest focus with the back edge slightly soft. Clock centred horizontally, its base at about 66 percent of the frame height, width about 58 percent of the frame width, large calm empty space above. Nothing else: no props, no text, no numerals, no people. Not a 3D render, not glossy, not oversaturated."
+  }
+ ]
+}
