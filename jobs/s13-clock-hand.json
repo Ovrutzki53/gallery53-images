@@ -1,0 +1,17 @@
+{
+ "product": "s13-clock-hand",
+ "images": [
+  "https://raw.githubusercontent.com/Ovrutzki53/gallery53-images/main/out/s12-clock-film/scene-0.jpg"
+ ],
+ "tiles": [],
+ "image_config": {
+  "imageSize": "2K",
+  "aspectRatio": "9:16"
+ },
+ "scenes": [
+  {
+   "src": 0,
+   "prompt": "Edit this exact photograph. Keep the framing, camera, olive paper backdrop, light, film grain, the grey concrete triangular clock, its hands and its shadow pixel-for-pixel identical: same position, size, angle and colour. The only change: add one real adult woman's right hand, slender and natural, with long slim fingers, slim wrist, real skin with visible pores, fine lines at the knuckles and slight natural redness, short neat bare nails, no jewellery, with the ribbed cuff of a soft cream wool sweater. The arm comes in from the upper RIGHT edge of the frame, and thumb and two fingers lightly hold the very top tip of the clock from above, as if just setting it down on the paper. The hand covers only the top tip; the clock face, dimples and hands stay fully visible. Life-size: the clock is 17.5 cm wide. The hand is lit by the same soft window light from the left and casts a very soft faint shadow. Unretouched medium-format film photograph, muted natural colours, fine grain. No text, no other objects. Vertical 9:16."
+  }
+ ]
+}
