@@ -1,91 +1,94 @@
 import cv2,numpy as np,subprocess,sys,os
 from PIL import Image,ImageDraw,ImageFont
-G_='/home/claude/gallery53-images/';src=cv2.imread(G_+'out/s11-clock-base/scene-0.jpg');u=1080/1536
-O=7.5;P=lambda x,y:(x*u,y*u-O)
-B=cv2.resize(src,(1080,1935),interpolation=cv2.INTER_AREA)[8:1928]
-W,H=1080,1920;HX,HY=767,1804;TB,BASE,FR=1942,2126,2284
-SIL=[(767,1222),(1274,2126),(260,2126)];LIP=[(767,1289),(1229,2082),(307,2082)];FLO=[(767,1360),(1160,2033),(378,2033)]
-def poly(pts,scr=False,bl=0):
-    m=np.zeros((H,W),np.uint8);q=np.array(pts if scr else [P(*p) for p in pts],np.float64);cv2.fillPoly(m,[np.round(q*16).astype(np.int32)],255,cv2.LINE_AA,4)
-    return cv2.GaussianBlur(m,(0,0),bl) if bl else m
-# clock matte
-mf='/home/claude/ck_m.npy'
-if not os.path.exists(mf):
-    g=np.full((H,W),cv2.GC_BGD,np.uint8);p=poly(SIL);k=lambda n:np.ones((n,n),np.uint8)
-    g[cv2.dilate(p,k(25))>0]=cv2.GC_PR_BGD;g[p>0]=cv2.GC_PR_FGD;g[cv2.erode(p,k(41))>0]=cv2.GC_FGD
-    cv2.grabCut(B,g,None,np.zeros((1,65)),np.zeros((1,65)),6,cv2.GC_INIT_WITH_MASK);m=((g==1)|(g==3)).astype(np.uint8)*255
-    m=cv2.morphologyEx(cv2.morphologyEx(m,cv2.MORPH_OPEN,k(9)),cv2.MORPH_CLOSE,k(15));np.save(mf,cv2.GaussianBlur(m,(0,0),1.1))
-CM=cv2.GaussianBlur(cv2.dilate(np.load(mf),np.ones((5,5),np.uint8)),(0,0),.8);cm=(CM/255.).astype(np.float32)
-lip=poly(LIP,bl=1.2)/255.;flo=poly(FLO,bl=2.5)/255.
-def quad(a,b):return poly([LIP[a],LIP[b],FLO[b],FLO[a]],bl=2.5)/255.
-bR,bB,bL=quad(0,1),quad(1,2),quad(2,0)
-f32=lambda x:x.astype(np.float32)
-lin=f32((B/255.)**2.2)
-yy=np.arange(H)[:,None];tab=f32(np.clip(yy-(TB*u-O)+.5,0,1)*np.ones((1,W)));front=f32(np.clip((yy-(FR*u-O))/5+.5,0,1)*np.ones((1,W)));top=tab-front;wall=1-tab
-def F(p,s): return ImageFont.truetype('/home/claude/repo/'+p,s,layout_engine=ImageFont.Layout.RAQM)
-im=Image.new('RGBA',(W,H),(0,0,0,0));d=ImageDraw.Draw(im);c='#33230F'
-d.text((980,318),'שעון שולחן מבטון',font=F('Bell.ttf',76),fill=c,anchor='ra',direction='rtl');d.text((980,408),'בלי ספרות',font=F('Bell.ttf',46),fill=c,anchor='ra',direction='rtl');d.text((100,338),'GALLERY 53',font=F('Marc.ttf',36),fill=c,anchor='la')
-T=np.array(im);ta=f32(T[:,:,3:]/255.);tc=f32((np.array([15,35,51],np.float32)/255)**2.2)
-DEP,GAP=230.,330.
-def hull(pts): return cv2.convexHull(np.float32(pts))[:,0]
-def ss(x): x=np.clip(x,0,1);return x*x*(3-2*x)
-def light(p):                      # p 0..1 = 9:00 -> 18:00
-    x=-.95+1.9*p;y=.30+.62*np.sin(np.pi*(.12+.8*p))**1.5;z=.62;v=np.array([x,y,z]);v/=np.linalg.norm(v)
-    w=np.interp(p,[0,.22,.6,.82,1],[.55,.12,.1,.55,1.]);e=np.interp(p,[0,.5,1],[.75,1,1.25]);col=np.array([1-.60*w*e,1-.30*w*e,1.0+.06*w]);amb=np.array([1.04+.26*w,.97-.05*w,.94-.16*w])*(1-.12*w);k=np.interp(p,[0,.3,.7,1],[.95,1.08,1.08,.98])
-    return v,col*k,amb
-def shadows(L):
-    lx,ly,lz=L;h3=[((x),(BASE-y),z) for x,y in SIL for z in(0,-DEP)]
-    # wall: plane z=-(DEP+GAP)
-    w=[(x-lx/lz*(z+DEP+GAP),TB-(h-ly/lz*(z+DEP+GAP))) for x,h,z in h3]
-    w=np.array(w);wm=poly(hull(w),bl=9)
-    kz=(BASE-TB)/(DEP+GAP);t=[(x-lx/ly*h,BASE+(z-lz/ly*h)*kz) for x,h,z in h3];tm=poly(hull(t),bl=5)
-    return f32(wm/255.),f32(tm/255.)
-def hand(m,ang,L,w0,w1,tail,off):
-    a=np.deg2rad(ang);dx,dy=np.sin(a),-np.cos(a);nx,ny=-dy,dx;cx,cy=HX+off[0],HY+off[1]
-    q=[(cx-dx*tail+nx*w0/2,cy-dy*tail+ny*w0/2),(cx+dx*L+nx*w1/2,cy+dy*L+ny*w1/2),(cx+dx*L-nx*w1/2,cy+dy*L-ny*w1/2),(cx-dx*tail-nx*w0/2,cy-dy*tail-ny*w0/2)]
-    cv2.fillPoly(m,[np.round(np.array([P(*p) for p in q])*16).astype(np.int32)],255,cv2.LINE_AA,4);e=P(cx+dx*L,cy+dy*L);cv2.circle(m,(int(e[0]*16),int(e[1]*16)),int(w1/2*u*16),255,-1,cv2.LINE_AA,4)
-HA=(154,34,27,0);MA=(240,17,12,0);rd=lambda S:(S[0]-3,S[1]*.42,S[2]*.42,0)
-R=(slice(int(1500*u),int(2100*u)),slice(int(440*u),int(1100*u)))
-hub=np.zeros((H,W),np.uint8);hc=P(HX,HY);cv2.circle(hub,(int(hc[0]*16),int(hc[1]*16)),int(41*u*16),255,-1,cv2.LINE_AA,4);hub=f32(cv2.GaussianBlur(hub,(0,0),.7)/255.)
-brass=np.array([.05,.145,.245],np.float32)
-def layer(p,q,off,ridge=False):                # motion-blurred coverage between day fractions p..q
-    n=1 if abs(q-p)<1e-5 else 21;h=np.zeros((H,W),np.float32);mi=h.copy()
-    for s in np.linspace(p,q,n):
-        hr=9+9*s
-        for acc,ang,S in((h,hr*30,rd(HA) if ridge else HA),(mi,hr*360,rd(MA) if ridge else MA)):
-            m=np.zeros((H,W),np.uint8);hand(m,ang%360,*S,off);acc[R]+=m[R]/(255.*n)
-    return h,mi
-DUR,FPS,T0,T1=8.,30,.5,6.2
-def day(t):
-    x=np.clip((t-T0)/(T1-T0),0,1);a=.12;return float(x*x/(2*a*(1-a)) if x<a else (x-a/2)/(1-a) if x<1-a else 1-(1-x)**2/(2*a*(1-a)))
+G_='/home/claude/gallery53-images/';W,H=1080,1920;k=lambda n:cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(n,n))
+rd=lambda j:cv2.imread(G_+f'out/{j}/scene-0.jpg');A,Bh=rd('s12-clock-film'),rd('s13-clock-hand')
+# align hand frame on the clock/floor area
+g=lambda x:cv2.cvtColor(x,cv2.COLOR_BGR2GRAY)
+m=np.zeros(A.shape[:2],np.uint8);m[1650:2400,300:1260]=255;Wm=np.eye(2,3,dtype=np.float32)
+cc,Wm=cv2.findTransformECC(g(A),g(Bh),Wm,cv2.MOTION_EUCLIDEAN,(3,200,1e-7),m,5);print('ecc',round(cc,4),Wm.round(4).tolist())
+Bh=cv2.warpAffine(Bh,Wm,(A.shape[1],A.shape[0]),flags=cv2.INTER_CUBIC|cv2.WARP_INVERSE_MAP,borderMode=cv2.BORDER_REPLICATE)
+dn=lambda x:cv2.resize(x,(1080,1935),interpolation=cv2.INTER_AREA)[8:1928];A,Bh=dn(A),dn(Bh)
+def gc(img,sure,maybe,it=6):
+    q=np.full(img.shape[:2],cv2.GC_BGD,np.uint8);q[maybe>0]=cv2.GC_PR_FGD;q[sure>0]=cv2.GC_FGD
+    cv2.grabCut(img,q,None,np.zeros((1,65)),np.zeros((1,65)),it,cv2.GC_INIT_WITH_MASK);o=((q==1)|(q==3)).astype(np.uint8)*255
+    o=cv2.morphologyEx(cv2.morphologyEx(o,cv2.MORPH_OPEN,k(7)),cv2.MORPH_CLOSE,k(9));n,l,st,_=cv2.connectedComponentsWithStats(o);return ((l==1+np.argmax(st[1:,4]))*255).astype(np.uint8)
+s=1080/922;pt=lambda *p:np.int32([(x*s,y*s-8) for x,y in p])
+sure=np.zeros((H,W),np.uint8);cv2.fillPoly(sure,[pt((455,875),(500,885),(712,1295),(240,1325),(212,1285))],255);sure=cv2.erode(sure,k(15))
+may=np.zeros((H,W),np.uint8);cv2.fillPoly(may,[pt((435,840),(505,860),(740,1300),(720,1325),(240,1355),(190,1300),(195,1270))],255);may=cv2.dilate(may,k(13))
+CM=gc(A,sure,may);_h=cv2.convexHull(cv2.findContours(CM,cv2.RETR_EXTERNAL,cv2.CHAIN_APPROX_NONE)[0][0]);CM=np.zeros_like(CM);cv2.fillPoly(CM,[_h],255)
+hsv=lambda x:cv2.cvtColor(x,cv2.COLOR_BGR2HSV)
+def warm(x,t):  # skin / brass / wool chroma vs neutral concrete
+    b,_,r=[c.astype(int) for c in cv2.split(cv2.GaussianBlur(x,(0,0),1.2))];return ((r-b)>t).astype(np.uint8)*255
+br=cv2.bitwise_and(warm(A,24),sure);n,l,st,_=cv2.connectedComponentsWithStats(cv2.morphologyEx(br,cv2.MORPH_OPEN,k(3)));br=np.isin(l,[i for i in range(1,n) if st[i,4]>60]).astype(np.uint8)*255;br=cv2.dilate(br,k(5))
+br2=cv2.dilate(cv2.bitwise_and(warm(Bh,24),cv2.dilate(br,k(9))),k(5))
+D=cv2.GaussianBlur(cv2.absdiff(A,Bh).max(2),(0,0),1.5)
+z=np.zeros((H,W),np.uint8);z[:int(730*1.5608)]=255      # hand zone: everything above the lowest fingertip
+sk=((warm(Bh,38)>0)|((D>70)&(Bh.min(2)>120))).astype(np.uint8)*255;sk=cv2.bitwise_and(sk,z);sk=cv2.morphologyEx(sk,cv2.MORPH_OPEN,k(9))
+HM=gc(Bh,cv2.erode(sk,k(13)),cv2.bitwise_and(cv2.dilate(sk,k(21)),z));HM=cv2.bitwise_or(HM,0)
+f=lambda m,b=1.0:(cv2.GaussianBlur(m,(0,0),b)/255.).astype(np.float32)
+# trim the contact shadow off the bottom of the matte, column by column
+Ya=cv2.GaussianBlur(g(A),(0,0),1.).astype(np.float32);px=[];py=[]
+for x in range(330,790):
+    y0=int(1565+(x-287)*(-30/540));seg=Ya[y0-22:y0+26,x];px.append(x);py.append(y0-22+int(np.argmin(seg)))
+px,py=np.array(px),np.array(py);p=np.polyfit(px,py,1)
+for _ in range(6): r=np.abs(py-np.polyval(p,px));ok=r<max(3,np.median(r)*2);p=np.polyfit(px[ok],py[ok],1)
+print('bottom line',p.round(3).tolist(),int(ok.sum()))
+for x in range(W): CM[int(round(np.polyval(p,x)-1.5)):,x]=0
+cv2.fillPoly(CM,[np.int32([(215,1500),(234,1514),(284,1567),(215,1610)])],0)
+chroma=lambda x:(lambda c:c[2]-c[0])(cv2.split(cv2.GaussianBlur(x,(0,0),.7).astype(np.float32)))
+cm=f(CM,.9);hm=f(HM)
+near=f(cv2.dilate(br,k(7)),1.);near2=f(cv2.dilate(br2,k(7)),1.)
+bm=np.clip((chroma(A)-26)/20,0,1)*near;bm2=np.clip((chroma(Bh)-26)/20,0,1)*near2
+sk2=np.clip((chroma(cv2.GaussianBlur(Bh,(0,0),1.2))-34)/16,0,1);_c=cv2.morphologyEx((sk2>.5).astype(np.uint8)*255,cv2.MORPH_OPEN,k(9));sk2=np.minimum(sk2,f(cv2.dilate(_c,k(5)),1.));hmt=np.where(cm>.02,np.minimum(hm,sk2),hm)
+if __name__=='__main__' and 'm' in sys.argv:
+    v=lambda m:cv2.cvtColor(m,cv2.COLOR_GRAY2BGR);cv2.imwrite('/home/claude/x.jpg',cv2.resize(np.hstack([v(CM),v(br),v(HM),Bh]),None,fx=.5,fy=.5,interpolation=cv2.INTER_AREA));sys.exit()
+lin=lambda x:(x.astype(np.float32)/255)**2.2
+LA,LB=lin(A),lin(Bh);Y=lambda x:x@np.float32([.07,.72,.21]);med=np.median(Y(LA)[cv2.erode(CM,k(25))>0])
+COL={'grey':None,'pink':((163,167,206),1.0),'black':((62,58,57),1.05),'white':((216,226,231),.62)}   # BGR of lit concrete
+def tint(L,col,mask):
+    if COL[col] is None:return L
+    c,ga=COL[col];c=lin(np.float32(c));r=(Y(L)/med)**ga;N=r[:,:,None]*c;N=np.where(N>.75,.75+.25*np.tanh((N-.75)/.25),N);return L*(1-mask[:,:,None])+N*mask[:,:,None]
+F=lambda p,z:ImageFont.truetype('/home/claude/repo/'+p,z,layout_engine=ImageFont.Layout.RAQM)
+im=Image.new('RGBA',(W,H),(0,0,0,0));d=ImageDraw.Draw(im);c='#F4EFE0'
+d.text((100,452),'GALLERY 53',font=F('Marc.ttf',34),fill=c,anchor='la');d.text((100,512),'שעון שולחן מבטון',font=F('Bell.ttf',76),fill=c,anchor='la',direction='rtl');d.text((100,604),'בחמישה צבעים',font=F('Bell.ttf',46),fill=c,anchor='la',direction='rtl')
+T=np.array(im);ta=T[:,:,3:].astype(np.float32)/255;tc=T[:,:,2::-1].astype(np.float32)
+# placement jitter: every clock is set down very slightly differently
+fall=f(cv2.dilate(CM,k(61)),16);Yg,Xg=np.mgrid[0:H,0:W].astype(np.float32);cx,cy=540.,1400.
+def jit(x,j):
+    dx,dy,a=map(float,j);a=float(np.deg2rad(a));u=Xg-cx;v=Yg-cy;mx=(Xg+fall*(-dx+a*v)).astype(np.float32);my=(Yg+fall*(-dy-a*u)).astype(np.float32);return cv2.remap(x,mx,my,cv2.INTER_CUBIC,borderMode=cv2.BORDER_REPLICATE)
+J={'grey':(0,0,0),'pink':(5,1,.35),'black':(-4,2,-.4),'white':(3,-1,.2)}
+enc=lambda x:255*np.clip(x,0,1)**(1/2.2)
+ch={}
+def still(col,hand):      # hand: 0 none, 1 approaching, 2 touching
+    if (col,hand) in ch:return ch[col,hand]
+    if hand==2: I=jit(tint(LB,col,cm*(1-hmt)*(1-bm2)),J[col])
+    else:
+        I=jit(tint(LA,col,cm*(1-bm)),J[col])
+        if hand==1:
+            M=np.float32([[1,0,52],[0,1,-118]]);P=cv2.warpAffine(LB*hm[:,:,None],M,(W,H));a=cv2.warpAffine(hm,M,(W,H))
+            sh=np.clip(Y(LB)/np.maximum(Y(LA),1e-3),.35,1.05)*(1-hm)+hm*.6;sh=cv2.GaussianBlur(sh,(0,0),22);sh=cv2.warpAffine(sh,M,(W,H),borderMode=cv2.BORDER_REPLICATE);sh=np.minimum(sh,1)*(1-cm)+cm
+            I=I*sh[:,:,None]*(1-a[:,:,None])+P
+    I=enc(I);I=I*(1-ta)+tc*ta if hand==0 else np.where(True,I*(1-ta*(1-(a if hand==1 else hm))[:,:,None])+tc*ta*(1-(a if hand==1 else hm))[:,:,None],I)
+    ch[col,hand]=I;return I
+SEQ=[];t=0
+def add(c,h,dur):
+    global t;SEQ.append((t,c,h));t+=dur
+ORD=['grey','pink','black','white','grey']
+add('grey',0,.7)
+for a,b in zip(ORD,ORD[1:]): add(a,2,.3);add(b,2,.35);add(b,0,.7 if b!='grey' else 1.6)
+DUR=round(t,2);FPS=30
+rng=np.random.default_rng(3);GR=[cv2.GaussianBlur(rng.normal(0,1,(H,W)).astype(np.float32),(0,0),.8)*3.2 for _ in range(4)]
 def frame(t):
-    p,q=day(t-.25/FPS),day(t+.25/FPS);m=(p+q)/2;L,sun,amb=light(m);lx,ly,lz=L
-    ws,ts=shadows(L);rimH=62.;sx,sy=-lx/lz*rimH,ly/lz*rimH
-    litf=f32(poly([(x+sx,y+sy) for x,y in LIP],bl=2.2)/255.)
-    N=lambda n:max(0.,float(np.dot(np.array(n)/np.linalg.norm(n),L)))
-    c=.6   # clock normals: left/right/bottom recess walls
-    clk=lz*(1-lip)+flo*litf*lz+bL*N((.78,-.45,.75))*.95+bR*N((-.78,-.45,.75))*.95+bB*N((0,.9,.6))
-    vis=(wall*(1-ws)*lz+top*(1-ts)*max(ly,.0)*1.05+front*lz*.9)*(1-cm)+clk*cm
-    # hand shadows on the face
-    if 1:
-        o=(-lx/lz*34,ly/lz*34);h,mi=layer(p,q,o);hs=cv2.GaussianBlur(np.maximum(h,mi),(0,0),2.2);vis=vis*(1-hs*flo*.92*cm)
-    I=lin*(.50*amb[None,None]+1.02*sun[None,None]*vis[:,:,None]).astype(np.float32)
-    h,mi=layer(p,q,(0,0));h2,mi2=[cv2.GaussianBlur(v,(0,0),1.6) for v in layer(p,q,(-3,-2),True)]
-    for a,rg,ang,g in((h,h2,(9+9*m)*30,1.),(mi,mi2,(9+9*m)*360,1.1)):
-        sp=.55+.75*abs(np.sin(np.deg2rad(ang)-np.arctan2(lx,ly))) if abs(q-p)<1e-5 or g==1. else .95
-        I=I*(1-a[:,:,None])+a[:,:,None]*brass*f32(.45*amb+.85*sun*sp*lz*1.5)*g*(1+1.5*np.minimum(rg,a))[:,:,None]
-    I=I*(1-hub[:,:,None])+hub[:,:,None]*lin*f32(.55*amb+.8*sun*lz)
-    I=I*(1-ta)+tc*ta;I=np.where(I>.8,.8+.2*np.tanh((I-.8)/.2),I)
-    return np.clip(255*np.clip(I,0,1)**(1/2.2)+.5,0,255).astype(np.uint8)
+    i=max(j for j,s in enumerate(SEQ) if t>=s[0]-1e-6);return np.clip(still(*SEQ[i][1:])+GR[int(t*10+1e-6)%4][:,:,None],0,255).astype(np.uint8)
 if __name__=='__main__':
+    print('dur',DUR)
     if 't' in sys.argv:
-        cv2.imwrite('/home/claude/x.jpg',cv2.resize(np.hstack([frame(t) for t in(0,2,3.35,4.8,7)]),None,fx=.45,fy=.45,interpolation=cv2.INTER_AREA));sys.exit()
-    D=G_+'meta-creatives/2027-01-launch/04-concrete-clock/';os.makedirs(D,exist_ok=True)
-    V=[(a,b,subprocess.Popen(f'ffmpeg -y -loglevel error -f rawvideo -pix_fmt rgb24 -s 1080x{b-a} -r {FPS} -i - -c:v libx264 -crf 15 -preset veryfast -pix_fmt yuv420p -an -movflags +faststart {D}g53-concrete-clock-grey-{n}.mp4'.split(),stdin=subprocess.PIPE)) for n,a,b in(('story-9x16',0,1920),('feed-4x5',270,1620))]
-    last=None
-    for i in range(int(DUR*FPS)):
-        t=i/FPS;x=last if (last is not None and t>T1+.1) else cv2.cvtColor(frame(t),cv2.COLOR_BGR2RGB)
-        if t>T1+.05:last=x
+        cv2.imwrite('/home/claude/x.jpg',cv2.resize(np.hstack([np.clip(still(*q),0,255).astype(np.uint8) for q in(('grey',0),('grey',2),('pink',2),('black',0),('white',0))]),None,fx=.45,fy=.45,interpolation=cv2.INTER_AREA))
+        cv2.imwrite('/home/claude/y.jpg',np.hstack([np.clip(still(*q),0,255).astype(np.uint8)[930:1620,200:880] for q in(('pink',2),('black',2),('white',0))]));sys.exit()
+    D=G_+'meta-creatives/2027-01-launch/04-concrete-clock/'
+    V=[(a,b,subprocess.Popen(f'ffmpeg -y -loglevel error -f rawvideo -pix_fmt rgb24 -s 1080x{b-a} -r {FPS} -i - -c:v libx264 -crf 17 -preset medium -pix_fmt yuv420p -an -movflags +faststart {D}g53-concrete-clock-{n}.mp4'.split(),stdin=subprocess.PIPE)) for n,a,b in(('story-9x16',0,1920),('feed-4x5',370,1720))]
+    for i in range(int(round(DUR*FPS))):
+        x=cv2.cvtColor(frame(i/FPS),cv2.COLOR_BGR2RGB)
         for a,b,p in V:p.stdin.write(x[a:b].tobytes())
     for a,b,p in V:p.stdin.close();p.wait()
-    e=frame(7.);[cv2.imwrite(D+f'g53-concrete-clock-grey-static-{n}.jpg',e[a:b],[1,94]) for n,a,b in(('story-9x16',0,1920),('feed-4x5',270,1620))]
+    for n,a,b in(('story-9x16',0,1920),('feed-4x5',370,1720)): cv2.imwrite(D+f'g53-concrete-clock-static-{n}.jpg',np.clip(still('pink',0)+GR[0][:,:,None],0,255).astype(np.uint8)[a:b],[1,94])
